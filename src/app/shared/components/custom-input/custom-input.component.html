@@ -1,0 +1,23 @@
+<div class="field-container">
+  <label class="main-label">
+    {{ label }}
+  </label>
+
+  <input
+    [id]="label"
+    [type]="type"
+    [formControl]="control"
+    [placeholder]="placeholder"
+    [attr.aria-invalid]="control.invalid && control.touched"
+    class="custom-field"
+    [class.invalid-field]="control.invalid && control.touched"
+  />
+
+  <small
+    *ngIf="control.invalid && control.touched"
+    class="error-text"
+    role="alert"
+  >
+    {{ errorMessage }}
+  </small>
+</div>

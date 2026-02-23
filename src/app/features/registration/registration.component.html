@@ -1,0 +1,80 @@
+<div class="hackathon-container">
+  <h1 class="main-title">HACKATON APP</h1>
+
+  <div class="form-card">
+    <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()">
+      <div class="input-grid">
+        <app-custom-input label="Nombres" [control]="nombres" placeholder="nombres"></app-custom-input>
+        <app-custom-input label="Apellidos" [control]="apellidos" placeholder="apellidos"></app-custom-input>
+        <div class="field-container">
+  <app-custom-input
+    label="Fecha Nacimiento"
+    type="date"
+    [control]="fechaNacimiento">
+  </app-custom-input>
+  <small class="error-text" *ngIf="fechaNacimiento.touched && fechaNacimiento.errors?.['tooOld']">
+    Debes ser menor de 30 años para participar.
+  </small>
+</div>
+
+        <app-custom-input label="Cédula de Identidad" type="number" [control]="ci" placeholder="ci"></app-custom-input>
+        <div class="field-group">
+  <label for="expedicion">Expedición (Departamento)</label>
+  <select id="expedicion" formControlName="expedicion" class="custom-select">
+    <option value="" disabled selected>Seleccione...</option>
+    <option value="LP">La Paz (LP)</option>
+    <option value="SC">Santa Cruz (SC)</option>
+    <option value="CB">Cochabamba (CB)</option>
+    <option value="OR">Oruro (OR)</option>
+    <option value="PT">Potosí (PT)</option>
+    <option value="TJ">Tarija (TJ) </option>
+    <option value="CH">Chuquisaca (CH)</option>
+    <option value="BE">Beni (BE)</option>
+    <option value="PD">Pando (PD)</option>
+  </select>
+</div>
+        <app-custom-input label="Dirección" [control]="direccion" placeholder="Direccion"></app-custom-input>
+
+        <app-custom-input label="Celular" type="number" [control]="celular" placeholder="Celular"></app-custom-input>
+
+        <div class="github-field">
+          <app-custom-input label="Usuario GitHub" [control]="githubUser" placeholder="usuarioGitHub"></app-custom-input>
+          <button type="button" class="btn-search-icon" (click)="searchRepos()">
+            <span>🔍</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="repo-section" *ngIf="repositories.length > 0">
+        <p><strong>Seleccione sus repositorios:</strong></p>
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>Sel.</th>
+              <th>Nombre</th>
+              <th>Descripción</th>
+              <th>Estrellas</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let repo of repositories">
+              <td style="text-align: center;">
+                <input type="checkbox" (change)="toggleRepo(repo)"
+                       [disabled]="selectedRepos.length >= 2 && !selectedRepos.includes(repo)" />
+              </td>
+              <td>{{ repo.name }}</td>
+              <td>{{ repo.description || 'Sin descripción' }}</td>
+              <td>{{ repo.stargazers_count }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="footer-actions">
+        <button type="submit" class="btn-submit" [disabled]="registrationForm.invalid || selectedRepos.length === 0">
+          Enviar Postulación
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

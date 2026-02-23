@@ -1,27 +1,49 @@
-# HackathonBisa
+# 🚀 Hackathon BISA - Registro de Postulantes
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.17.
+Esta es una aplicación web desarrollada con **Angular 17** para la gestión de postulaciones. Permite a los usuarios registrar sus datos personales, validar requisitos de edad y seleccionar proyectos destacados directamente desde la API de GitHub mediante una interfaz responsiva.
 
-## Development server
+## 📋 Características y Reglas de Negocio
+- **Validación de Edad:** Control personalizado que restringe el registro a personas menores de 30 años (Custom Validator).
+- **Integración con GitHub API:** Búsqueda dinámica de repositorios públicos por nombre de usuario utilizando `HttpClient`.
+- **Selección Limitada:** Lógica que permite seleccionar un máximo de 2 repositorios.
+- **Diseño Responsivo:** Interfaz adaptativa construida con SCSS para celulares, tablets y escritorio.
+- **Envío de Postulación:** Proceso interno que genera un resumen de datos y lo transfiere automáticamente a una nueva pestaña de Gmail para el envío final a `senauluquipas@gmail.com`.
+- **Localización:** Selector de departamentos de Bolivia para el campo de expedición de documento de identidad.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## 🛠️ Stack Tecnológico
+- **Framework:** Angular 17.3.0
+- **Formularios:** Reactive Forms (Validaciones síncronas y personalizadas).
+- **Estilos:** SCSS (Flexbox y CSS Grid).
+- **Comunicación:** API REST de GitHub.
 
-## Code scaffolding
+## ⚙️ Instrucciones para Ejecución Local
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Siga estos pasos para levantar el proyecto en su entorno de desarrollo:
 
-## Build
+1. **Clonar el repositorio:**
+   ```bash
+   git clone [https://github.com/DevExploreDot/prueba-tecnica_bisa.git](https://github.com/DevExploreDot/prueba-tecnica_bisa.git)
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
 
-## Running unit tests
+2. **Entrar a la carpeta del proyecto:**
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Bash
+cd prueba-tecnica_bisa
 
-## Running end-to-end tests
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+2. **Instalar dependencias:**
+Este comando descargará todas las librerías necesarias definidas en el package.json:
 
-## Further help
+Bash
+npm install
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+
+4. **Iniciar la aplicación:**
+Ejecute el servidor de desarrollo de Angular:
+
+Bash
+ng serve o ng serve --o
+
+
+5. **Acceder a la App:**
+Abra su navegador en la dirección http://localhost:4200/.

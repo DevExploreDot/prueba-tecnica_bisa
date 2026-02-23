@@ -1,0 +1,31 @@
+.legal-container {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background-color: #fcfcfc;
+  border-left: 5px solid #ffcc00; // Amarillo Universidad del Rosario
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+
+  h3 {
+    margin-top: 0;
+    color: #2d2d2d;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  p {
+    margin-bottom: 0;
+    color: #555;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+}
+
+// Accesibilidad: Asegurar que el texto sea legible en móviles
+@media (max-width: 600px) {
+  .legal-container {
+    padding: 1rem;
+    font-size: 0.85rem;
+  }
+}
