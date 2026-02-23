@@ -23,27 +23,27 @@ Siga estos pasos para levantar el proyecto en su entorno de desarrollo:
 1. **Clonar el repositorio:**
    ```bash
    git clone [https://github.com/DevExploreDot/prueba-tecnica_bisa.git](https://github.com/DevExploreDot/prueba-tecnica_bisa.git)
-
+   ```
 
 2. **Entrar a la carpeta del proyecto:**
+   ```bash
+   cd prueba-tecnica_bisa
+   ```
 
-Bash
-cd prueba-tecnica_bisa
 
-
-2. **Instalar dependencias:**
-Este comando descargará todas las librerías necesarias definidas en el package.json:
-
-Bash
-npm install
+3. **Instalar dependencias:**
+   Este comando descargará todas las librerías necesarias definidas en el package.json:
+   ```bash
+   npm install
+   ```
 
 
 4. **Iniciar la aplicación:**
-Ejecute el servidor de desarrollo de Angular:
-
-Bash
-ng serve o ng serve --o
+   Ejecute el servidor de desarrollo de Angular:
+   ```bash
+   ng serve --o
+   ```
 
 
 5. **Acceder a la App:**
-Abra su navegador en la dirección http://localhost:4200/.
+   Abra su navegador en la dirección http://localhost:4200/.
